@@ -14,12 +14,12 @@ function banner(text: string): string {
 }
 
 /** Unwraps a clack prompt result, exiting cleanly on cancel. Tasks use orThrow instead so the retry menu can catch it. */
-function exitOnCancel<T>(value: T | symbol): T {
+function exitOnCancel<T>(value: T): Exclude<T, symbol> {
 	if (clackPrompt.isCancel(value)) {
 		clackPrompt.cancel("Setup aborted");
 		process.exit(0);
 	}
-	return value;
+	return value as Exclude<T, symbol>;
 }
 
 async function runTask(task: SetupTask): Promise<TaskOutcome> {
